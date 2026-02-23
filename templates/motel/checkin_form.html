@@ -1,0 +1,18 @@
+﻿{% extends 'motel/base.html' %}
+{% block titulo %}Check-in | SELASQUE{% endblock %}
+{% block conteudo %}
+<div class="painel">
+    <h2>Realizar check-in</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for campo in formulario %}
+            <div class="campo">
+                {{ campo.label_tag }}
+                {{ campo }}
+                {% if campo.errors %}<small style="color:#ffadad;">{{ campo.errors|striptags }}</small>{% endif %}
+            </div>
+        {% endfor %}
+        <button class="btn" type="submit">Confirmar check-in</button>
+    </form>
+</div>
+{% endblock %}

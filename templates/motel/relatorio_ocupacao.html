@@ -1,0 +1,50 @@
+﻿{% extends 'motel/base.html' %}
+{% block titulo %}Relatorio | SELASQUE{% endblock %}
+{% block conteudo %}
+<div class="painel">
+    <div class="pagina-topo">
+        <h2>Relatorio de ocupacao</h2>
+        <input id="filtro" type="text" placeholder="Filtrar por tipo" style="max-width:220px;">
+    </div>
+    <table id="tabela-relatorio">
+        <thead>
+            <tr>
+                <th onclick="ordenar(0)">Tipo</th>
+                <th onclick="ordenar(1)">Total</th>
+                <th onclick="ordenar(2)">Ocupados</th>
+                <th onclick="ordenar(3)">Livres</th>
+                <th onclick="ordenar(4)">Taxa (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linha in linhas %}
+                <tr>
+                    <td>{{ linha.tipo }}</td>
+                    <td>{{ linha.total }}</td>
+                    <td>{{ linha.ocupados }}</td>
+                    <td>{{ linha.livres }}</td>
+                    <td>{{ linha.taxa }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Sem dados para exibir.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<script>
+    const filtro = document.getElementById('filtro');
+    filtro.addEventListener('keyup', function() {
+        const texto = this.value.toLowerCase();
+        document.querySelectorAll('#tabela-relatorio tbody tr').forEach((linha) => {
+            linha.style.display = linha.innerText.toLowerCase().includes(texto) ? '' : 'none';
+        });
+    });
+
+    function ordenar(coluna) {
+        const corpo = document.querySelector('#tabela-relatorio tbody');
+        const linhas = Array.from(corpo.querySelectorAll('tr'));
+        linhas.sort((a, b) => a.children[coluna].innerText.localeCompare(b.children[coluna].innerText, 'pt', {numeric: true}));
+        linhas.forEach(l => corpo.appendChild(l));
+    }
+</script>
+{% endblock %}

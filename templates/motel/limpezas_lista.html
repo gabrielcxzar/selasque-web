@@ -1,0 +1,24 @@
+﻿{% extends 'motel/base.html' %}
+{% block titulo %}Limpezas | SELASQUE{% endblock %}
+{% block conteudo %}
+<div class="painel">
+    <h2>Agenda de limpeza</h2>
+    <table>
+        <thead>
+            <tr><th>Quarto</th><th>Hospedagem</th><th>Horario programado</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for limpeza in limpezas %}
+                <tr>
+                    <td>{{ limpeza.quarto.numero }}</td>
+                    <td>#{{ limpeza.hospedagem.id }}</td>
+                    <td>{{ limpeza.horario_programado|date:'d/m/Y H:i' }}</td>
+                    <td>{{ limpeza.get_status_display }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">Nenhuma limpeza programada.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

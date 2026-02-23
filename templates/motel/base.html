@@ -1,0 +1,53 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/icone-selasque.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/tema-selasque.css' %}">
+    <title>{% block titulo %}SELASQUE Motel{% endblock %}</title>
+</head>
+<body class="{% if not user.is_authenticated %}sem-menu{% endif %}">
+    <div class="app">
+        {% if user.is_authenticated %}
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="{% static 'img/logo-selasque.svg' %}" alt="Logo SELASQUE">
+                </div>
+                <ul class="menu-lateral">
+                    <li><a class="{% if '/dashboard/' in request.path %}ativo{% endif %}" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li><a class="{% if '/clientes/' in request.path %}ativo{% endif %}" href="{% url 'clientes_lista' %}">Clientes</a></li>
+                    <li><a class="{% if '/funcionarios/' in request.path %}ativo{% endif %}" href="{% url 'funcionarios_lista' %}">Funcionarios</a></li>
+                    <li><a class="{% if '/quartos/' in request.path %}ativo{% endif %}" href="{% url 'quartos_lista' %}">Quartos</a></li>
+                    <li><a class="{% if '/hospedagens/' in request.path %}ativo{% endif %}" href="{% url 'hospedagens_lista' %}">Reservas</a></li>
+                    <li><a class="{% if '/limpezas/' in request.path %}ativo{% endif %}" href="{% url 'limpezas_lista' %}">Limpezas</a></li>
+                    <li><a class="{% if '/relatorios/' in request.path %}ativo{% endif %}" href="{% url 'relatorio_ocupacao' %}">Relatorios</a></li>
+                </ul>
+            </aside>
+        {% endif %}
+
+        <div class="principal">
+            <div class="topo">
+                {% if user.is_authenticated %}
+                    <strong>SELASQUE Motel Management</strong>
+                    <div class="topo-direita">Usuario: {{ user.username }} | <a href="{% url 'logout' %}">Sair</a></div>
+                {% else %}
+                    <img src="{% static 'img/logo-selasque.svg' %}" alt="SELASQUE" style="height:34px;">
+                {% endif %}
+            </div>
+
+            <main class="conteudo">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mensagem">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block conteudo %}{% endblock %}
+                <div class="rodape">2026 © SELASQUE Motel Management System. Criado com Django</div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+﻿{% extends 'motel/base.html' %}
+{% block titulo %}Dashboard | SELASQUE{% endblock %}
+{% block conteudo %}
+<div class="painel">
+    <div class="pagina-topo">
+        <h2>Painel de controle</h2>
+        <a class="btn" href="{% url 'checkin' %}">+ Adicionar Reserva</a>
+    </div>
+
+    <div class="grid">
+        <div class="card"><div class="valor">{{ total_clientes }}</div><div class="rotulo">Clientes</div></div>
+        <div class="card"><div class="valor">{{ hospedagens_ativas }}</div><div class="rotulo">Reservas Ativas</div></div>
+        <div class="card"><div class="valor">{{ quartos_ocupados }}</div><div class="rotulo">Quartos Ocupados</div></div>
+        <div class="card"><div class="valor">{{ total_funcionarios }}</div><div class="rotulo">Funcionarios</div></div>
+        <div class="card"><div class="valor">{{ cotacao_dolar }}</div><div class="rotulo">USD/BRL (API)</div></div>
+        <div class="card"><div class="valor">{{ temperatura_salvador }}°</div><div class="rotulo">Clima em {{ cidade_clima }} (API)</div></div>
+    </div>
+
+    <div class="grafico">
+        <h3>Receita mensal real ({{ ano_receita }})</h3>
+        <div class="barras">
+            {% for barra in barras_receita %}
+                <div class="barra" style="height:{{ barra.altura }}%" title="{{ barra.mes }}: R$ {{ barra.valor }}"></div>
+            {% endfor %}
+        </div>
+        <p style="margin-top:8px; color:#b2b8c3;">Baseado nas hospedagens cadastradas no sistema. Se tiver poucos dados, o grafico fica baixo.</p>
+    </div>
+</div>
+{% endblock %}

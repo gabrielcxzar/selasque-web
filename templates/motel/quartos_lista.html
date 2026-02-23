@@ -1,0 +1,32 @@
+﻿{% extends 'motel/base.html' %}
+{% block titulo %}Quartos | SELASQUE{% endblock %}
+{% block conteudo %}
+<div class="painel">
+    <div class="pagina-topo">
+        <h2>Quartos</h2>
+        <a class="btn" href="{% url 'quarto_novo' %}">+ Adicionar Quarto</a>
+    </div>
+    <table>
+        <thead>
+            <tr><th>Numero</th><th>Tipo</th><th>Preco base</th><th>Preco atual</th><th>Disponivel</th><th>Acoes</th></tr>
+        </thead>
+        <tbody>
+            {% for quarto in quartos %}
+                <tr>
+                    <td>{{ quarto.numero }}</td>
+                    <td>{{ quarto.get_tipo_display }}</td>
+                    <td>R$ {{ quarto.preco_base }}</td>
+                    <td>R$ {{ quarto.preco_atual }}</td>
+                    <td>{% if quarto.disponivel %}Sim{% else %}Nao{% endif %}</td>
+                    <td>
+                        <a class="btn" href="{% url 'quarto_editar' quarto.id %}">Editar</a>
+                        <a class="btn btn-danger" href="{% url 'quarto_excluir' quarto.id %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">Nenhum quarto cadastrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
